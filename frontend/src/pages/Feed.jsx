@@ -30,8 +30,10 @@ function Feed() {
   const [avatarModalOpen, setAvatarModalOpen] = useState(false);
   const [postPhases, setPostPhases] = useState({});
   const [entryDelays, setEntryDelays] = useState({});
+  const [likeError, setLikeError] = useState({ visible: false, toastKey: 0 });
   const hasLoadedOnceRef = useRef(false);
   const animTimersRef = useRef({});
+  const likeErrorTimerRef = useRef(null);
 
   const clearPostAnimTimers = useCallback((postId) => {
     const timers = animTimersRef.current[postId];
@@ -118,7 +120,29 @@ function Feed() {
         list.forEach((t) => clearTimeout(t))
       );
       animTimersRef.current = {};
+      if (likeErrorTimerRef.current) {
+        clearTimeout(likeErrorTimerRef.current);
+      }
     };
+  }, []);
+
+  const handlePostLikesChange = useCallback((postId, nextLikes) => {
+    setPosts((prev) =>
+      prev.map((post) => (post._id === postId ? { ...post, likes: nextLikes } : post))
+    );
+  }, []);
+
+  const handleLikeError = useCallback(() => {
+    if (likeErrorTimerRef.current) {
+      clearTimeout(likeErrorTimerRef.current);
+    }
+    setLikeError((prev) => ({
+      visible: true,
+      toastKey: prev.toastKey + 1,
+    }));
+    likeErrorTimerRef.current = setTimeout(() => {
+      setLikeError((prev) => ({ ...prev, visible: false }));
+    }, 3500);
   }, []);
 
   const handleLogout = () => {
@@ -363,6 +387,8 @@ function Feed() {
                       post={post}
                       currentUser={user}
                       onPostUpdated={handlePostUpdated}
+                      onLikesChange={handlePostLikesChange}
+                      onLikeError={handleLikeError}
                       onDeleteRequest={handleDeleteRequest}
                       deletePhase={phase}
                       motionVars={anim}
@@ -399,6 +425,14 @@ function Feed() {
         toastKey={toastState.toastKey}
         onPause={pause}
         onResume={resume}
+      />
+
+      <UndoToast
+        visible={likeError.visible}
+        isError
+        message="Could not update like. Try again."
+        durationMs={3500}
+        toastKey={likeError.toastKey}
       />
     </div>
   );

@@ -30,6 +30,8 @@ function PostCard({
   post,
   currentUser,
   onPostUpdated,
+  onLikesChange,
+  onLikeError,
   onDeleteRequest,
   deletePhase,
   motionVars,
@@ -55,6 +57,7 @@ function PostCard({
 
   const prevLikesRef = useRef(likes.length);
   const ringTimerRef = useRef(null);
+  const likeInFlightRef = useRef(false);
 
   useEffect(() => {
     if (likes.length !== prevLikesRef.current) {
@@ -79,7 +82,16 @@ function PostCard({
       return;
     }
 
+    if (likeInFlightRef.current) {
+      return;
+    }
+
+    const previousLikes = likes;
     const willLike = !isLiked;
+    const nextLikes = willLike
+      ? [...previousLikes, myUsername]
+      : previousLikes.filter((u) => u !== myUsername);
+
     if (ringTimerRef.current) clearTimeout(ringTimerRef.current);
     if (willLike) {
       setRingActive(false);
@@ -93,13 +105,23 @@ function PostCard({
       setRingActive(false);
     }
 
+    onLikesChange?.(post._id, nextLikes);
+    likeInFlightRef.current = true;
+
     try {
-      const res = await api.put(`/api/posts/${post._id}/like`);
-      onPostUpdated(res.data);
+      await api.put(`/api/posts/${post._id}/like`);
     } catch (err) {
+      if (ringTimerRef.current) clearTimeout(ringTimerRef.current);
+      setRingActive(false);
+      onLikesChange?.(post._id, previousLikes);
+
       if (err.response?.status === 401) {
         navigate('/login');
+      } else {
+        onLikeError?.();
       }
+    } finally {
+      likeInFlightRef.current = false;
     }
   };
 
