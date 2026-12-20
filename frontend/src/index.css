@@ -1,0 +1,27 @@
+:root {
+  --main: #0F6B5C;
+  --dark: #0A5448;
+  --light: #E6F2EF;
+  --bg: #FAFCFB;
+  --text: #13201C;
+  --muted: #5E6D68;
+  --border: #D9E5E1;
+  --heart: #E5484D;
+  --on: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}

@@ -1,0 +1,472 @@
+.p-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.p-av {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--on);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex: none;
+}
+
+.p-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.p-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.p-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.btn-delete {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition:
+    background-color 160ms,
+    color 160ms,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-delete:hover {
+  color: var(--heart);
+  background: rgba(229, 72, 77, 0.08);
+}
+
+.btn-delete:active {
+  transform: scale(0.92);
+}
+
+.btn-delete svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.p-text {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.p-photo {
+  margin-top: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.p-photo img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.p-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.act {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.act:hover {
+  background: var(--light);
+  color: var(--main);
+}
+
+.act svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.act.like:active svg {
+  transform: scale(0.88);
+}
+
+.like-heart-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.like-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--heart);
+  pointer-events: none;
+  animation: likeRingExpand 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes likeRingExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.like-count--bump {
+  display: inline-block;
+  animation: likeCountUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes likeCountUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.act.liked {
+  color: var(--text);
+}
+
+.act.liked svg {
+  fill: var(--heart);
+  stroke: var(--heart);
+}
+
+.act.open {
+  background: var(--light);
+  color: var(--main);
+}
+
+.liked-by {
+  margin: 6px 0 0;
+  padding-left: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* comments: smooth height animation with grid rows */
+.cm-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.cm-wrap.open {
+  grid-template-rows: 1fr;
+}
+
+.cm-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.cm-pad {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cm-av {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--on);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex: none;
+}
+
+.bubble {
+  background: var(--light);
+  border-radius: 14px;
+  padding: 9px 14px;
+  min-width: 0;
+}
+
+.bubble b {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bubble span {
+  font-size: 14px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.cm-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.cm-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cm-input::placeholder {
+  color: var(--muted);
+}
+
+.cm-input:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 3px var(--light);
+}
+
+.send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--main);
+  color: var(--on);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  flex: none;
+}
+
+.send:hover:not(:disabled) {
+  background: var(--dark);
+}
+
+.send:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.send:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.send svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes postEntry {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.post--entering {
+  transform-origin: 50% 0%;
+  animation: postEntry 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes postDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) rotateX(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes postBorderGlow {
+  0% {
+    border-color: var(--main);
+    box-shadow:
+      0 0 0 3px rgba(15, 107, 92, 0.18),
+      0 10px 30px -18px rgba(16, 40, 34, 0.28);
+  }
+  100% {
+    border-color: var(--border);
+    box-shadow: 0 10px 30px -18px rgba(16, 40, 34, 0.28);
+  }
+}
+
+.post--created {
+  transform-origin: 50% 0%;
+  animation:
+    postDropIn 480ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    postBorderGlow 1200ms ease-out both;
+}
+
+@keyframes postExit {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(calc(var(--dx, 0px) * 0.92), calc(var(--dy, 0px) * 0.92), 0)
+      scale(0.16) rotate(7deg);
+    opacity: 0;
+  }
+}
+
+.post--leaving {
+  animation: postExit 400ms cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes postRestore {
+  from {
+    transform: translateY(8px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.post--restoring {
+  animation: postRestore 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes postExitReduced {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes postRestoreReduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post--entering {
+    animation: postRestoreReduced 150ms linear both;
+    animation-delay: 0ms !important;
+  }
+  .post--created {
+    animation: postRestoreReduced 150ms linear both;
+  }
+  .post--leaving {
+    animation: postExitReduced 150ms linear forwards;
+  }
+  .post--restoring {
+    animation: postRestoreReduced 150ms linear forwards;
+  }
+  .act.like:active svg {
+    transform: none;
+  }
+  .like-ring {
+    display: none;
+  }
+  .like-count--bump {
+    animation: postRestoreReduced 150ms linear;
+  }
+  .btn-delete:active {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .act {
+    padding: 12px 14px;
+  }
+}

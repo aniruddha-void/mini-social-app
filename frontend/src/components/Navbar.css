@@ -1,0 +1,111 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-in {
+  max-width: 680px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.logo-img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+.me {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.me-av-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  display: block;
+  flex: none;
+  transition: box-shadow 160ms, transform 160ms;
+}
+
+.me-av-btn:hover {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--main);
+}
+
+.me-av-btn:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
+}
+
+.me-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.btn-out {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--main);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-out:hover {
+  background: var(--light);
+  border-color: var(--main);
+}
+
+.btn-nav-primary {
+  background: var(--main);
+  border: 1px solid var(--main);
+  color: var(--on);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-nav-primary:hover {
+  background: var(--dark);
+  border-color: var(--dark);
+}
+
+@media (max-width: 600px) {
+  .me-name {
+    display: none;
+  }
+  .nav-in {
+    padding: 0 12px;
+  }
+  .logo-img {
+    height: 34px;
+  }
+}
